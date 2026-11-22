@@ -1,1 +1,1 @@
-export default defineEventHandler(event => "Hello Electron!")
+export default defineEventHandler(_event => "Hello Electron!")

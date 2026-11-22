@@ -2,6 +2,7 @@ import { pretty } from "@alanscodelog/utils/pretty"
 
 export default defineNuxtConfig({
 	modules: [
+		"@nuxt/eslint",
 		"@witchcraft/ui",
 		"@witchcraft/nuxt-logger",
 		"../src/module.ts"
@@ -37,8 +38,16 @@ export default defineNuxtConfig({
 			minify: false
 		}
 	},
+	typescript: {
+		tsConfig: {
+			include: [
+				"../app-electron/**/*.ts",
+				"../test/**/*.ts"
+			]
+		}
+	},
 	hooks: {
-		"ready"(nuxt) {
+		ready(nuxt) {
 			/* eslint-disable no-console */
 			// debug issues with routes
 			console.log("FINAL ROUTE RULES:")

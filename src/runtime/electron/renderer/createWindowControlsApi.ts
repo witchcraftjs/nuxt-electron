@@ -1,8 +1,8 @@
 import type { IpcRenderer } from "electron"
 
-import { promisifyApi } from "./promisifyApi.js"
-
 import type { WindowControlsApi } from "../types.js"
+
+import { promisifyApi } from "./promisifyApi.js"
 
 const key = "window-control-action"
 /**

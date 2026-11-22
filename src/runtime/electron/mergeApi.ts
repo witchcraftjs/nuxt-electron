@@ -3,9 +3,7 @@ import { set } from "@alanscodelog/utils/set"
 import type { Flatten, OrToAnd } from "@alanscodelog/utils/types"
 import { walk } from "@alanscodelog/utils/walk"
 
-export function mergeApi<T extends Record<string, any>[]>(
-	...apis: T
-): Flatten<OrToAnd<T[number]>> {
+export function mergeApi<T extends Record<string, any>[]>(...apis: T): Flatten<OrToAnd<T[number]>> {
 	const result = {} as any
 	for (const api of apis) {
 		walk(api, (el, keyPath) => {

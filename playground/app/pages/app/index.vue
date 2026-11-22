@@ -55,12 +55,12 @@ import { useAsyncData } from "nuxt/app"
 setupElectronMainToRendererLogging()
 const logger = useLogger()
 logger.debug({ ns: "renderer:hello" })
-const { data, error, status, refresh } = await useAsyncData("test", () => $fetch("/api/test"), { server: false, getCachedData: () => undefined })
+const { data, error, status, refresh } = await useAsyncData("test", async () => $fetch("/api/test"), { server: false, getCachedData: () => undefined })
 
 // Ping/Pong API test
 const pingPongResult = ref<string | null>(null)
 
-const sendPing = async ({ prefix }: { prefix?: boolean } = {}) => {
+async function sendPing({ prefix }: { prefix?: boolean } = {}) {
 	pingPongResult.value = "Sending ping..."
 	try {
 		const result = prefix
@@ -68,7 +68,7 @@ const sendPing = async ({ prefix }: { prefix?: boolean } = {}) => {
 			: await window.electron.api.ping("message")
 		pingPongResult.value = `Result: ${result}`
 	} catch (e) {
-		pingPongResult.value = `Error: ${e}`
+		pingPongResult.value = `Error: ${String(e)}`
 	}
 }
 </script>

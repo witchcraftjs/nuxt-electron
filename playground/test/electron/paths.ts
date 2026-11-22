@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs"
-import { fileURLToPath } from "node:url"
-
 import { localhostUrl } from "@witchcraft/nuxt-electron/electron/test"
+import { existsSync } from "node:fs"
+
+import { fileURLToPath } from "node:url"
 
 /** The playground root, the electron process cwd. */
 export const playgroundDir = fileURLToPath(new URL("../..", import.meta.url))

@@ -50,6 +50,7 @@
 		"thread-stream": "catalog:"
 	},
 	"devDependencies": {
+		"@nuxt/eslint": "catalog:",
 		"electron": "catalog:",
 		"concurrently": "catalog:",
 		"electron-builder": "catalog:",

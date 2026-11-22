@@ -85,6 +85,6 @@ export function createApi<
 ): { [K in `${TPrefix}${TPath}`]: TFunction } {
 	const res: any = {}
 	const fullPath = prefix !== "" ? `${prefix}.${path}` : path
-	set(res, fullPath.split("."), (...args: Parameters<TFunction>) => ipcRenderer.invoke(fullPath, ...args))
+	set(res, fullPath.split("."), async (...args: Parameters<TFunction>) => ipcRenderer.invoke(fullPath, ...args))
 	return res
 }

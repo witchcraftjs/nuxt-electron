@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- CLI script, it talks to stdout by design. */
 import { crop } from "@alanscodelog/utils/crop"
 import { run } from "@alanscodelog/utils/run"
 import JSON5 from "json5"
@@ -6,13 +7,11 @@ import fs from "node:fs/promises"
 import path from "node:path"
 
 if (process.env.CI) {
-	// eslint-disable-next-line no-console
 	console.log("Skipping desktop file generation in CI.")
 	process.exit(0)
 }
 
 if (["darwin", "linux"].includes(process.platform)) {
-	// eslint-disable-next-line no-console
 	console.log("Generating dev desktop file.")
 } else {
 	process.exit(0)
@@ -36,10 +35,8 @@ function getConfigPath() {
 				- electron-builder-config.js (this cannot be named electron-builder.js, see, https://github.com/electron-userland/electron-builder/issues/6227)
 				- electron-builder.json5
 				- electron-builder.json
-			`
-		)
+			`)
 	} else {
-		// eslint-disable-next-line no-console
 		console.log(`Using config path ${existingPath}.`)
 	}
 	return existingPath
@@ -55,7 +52,6 @@ async function getConfig(pathOverride) {
 		config = JSON5.parse(await fs.readFile(configPath, "utf-8"))
 	}
 	if (process.env.DEBUG) {
-		// eslint-disable-next-line no-console
 		console.log(config)
 	}
 	return config
@@ -83,17 +79,12 @@ if (!process.env.HOME) {
 
 const filepath = path.resolve(process.env.HOME, `./.local/share/applications/dev-${appName}.desktop`)
 
-await run(`xdg-desktop-menu uninstall ${filepath}`).promise
-// eslint-disable-next-line no-console
-	.catch((err) => { console.log(err) })
+await run(`xdg-desktop-menu uninstall ${filepath}`).promise.catch(err => { console.log(err) })
 
 await fs.writeFile(filepath, contents)
 await fs.chmod(filepath, "755")
 
-await run(`xdg-desktop-menu install ${filepath}`).promise
-
-	.catch((err) => {
-		// eslint-disable-next-line no-console
-		console.log(err)
-		process.exit(1)
-	})
+await run(`xdg-desktop-menu install ${filepath}`).promise.catch(err => {
+	console.log(err)
+	process.exit(1)
+})

@@ -22,9 +22,7 @@
  *
  * Note that if it can't find the argument or there is an error parsing the json, it will throw.
  */
-export function getPreloadMeta<T>(
-	key: string
-): T {
+export function getPreloadMeta<T>(key: string): T {
 	const meta = process.argv
 		.find(arg => arg.startsWith(`--${key}=`))
 		?.split("=")?.[1]

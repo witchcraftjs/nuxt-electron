@@ -29,20 +29,18 @@
 </template>
 
 <script lang="ts" setup>
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { type Component, computed, useAttrs } from "vue"
-
-import CloseButton from "./WindowControls/CloseButton.vue"
-import MaximizeButton from "./WindowControls/MaximizeButton.vue"
-import MinimizeButton from "./WindowControls/MinimizeButton.vue"
-import PinButton from "./WindowControls/PinButton.vue"
+import { computed, useAttrs } from "vue"
+import type { Component } from "vue"
 
 import { twMerge } from "#imports"
-
 import type { WindowControlsApi } from "../electron/types.js"
 import { isElectron } from "../utils/isElectron.js"
+import CloseButton from "./WindowControls/CloseButton.vue"
 
-const $attrs = useAttrs()
+import MaximizeButton from "./WindowControls/MaximizeButton.vue"
+
+import MinimizeButton from "./WindowControls/MinimizeButton.vue"
+import PinButton from "./WindowControls/PinButton.vue"
 
 const props = withDefaults(defineProps<{
 	borderWidth?: string
@@ -69,8 +67,13 @@ const props = withDefaults(defineProps<{
 	borderWidth: "2px",
 	buttonSize: "15px",
 	borderRadius: "1.5px",
-	buttonsOrder: () => (["PinButton", "MinimizeButton", "MaximizeButton", "CloseButton"])
+	buttonsOrder: () => (["PinButton", "MinimizeButton", "MaximizeButton", "CloseButton"]),
+	components: () => ({}),
+	handler: undefined
 })
+
+const $attrs = useAttrs()
+
 const componentsMap = computed(() => ({
 	CloseButton,
 	MinimizeButton,
@@ -85,7 +88,6 @@ const actionHandler = computed(() => {
 		if (defaultHandlerPath) {
 			return defaultHandlerPath
 		} else {
-			// eslint-disable-next-line no-console
 			console.warn("No ElectronWindowControls handler specified and could not find default handler at `window.electron.api.ui.windowAction`")
 		}
 	}

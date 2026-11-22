@@ -1,5 +1,5 @@
 import type { DeepPartial } from "@alanscodelog/utils"
-import defu from "defu"
+import { defu } from "defu"
 import type { IpcRenderer } from "electron"
 /**
  * Helper for building an api object.

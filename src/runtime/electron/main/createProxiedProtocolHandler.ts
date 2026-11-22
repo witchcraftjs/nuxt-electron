@@ -15,10 +15,8 @@ class TtlCache<TK, TV> {
 	map = new Map<TK, { value: TV, expiry: number }>()
 	ttlMs: number
 
-	constructor(
-		/* 5 minutes by default */
-		ttlMs: number = 5 * 60 * 1000
-	) {
+	/* 5 minutes by default */
+	constructor(ttlMs: number = 5 * 60 * 1000) {
 		this.ttlMs = ttlMs
 	}
 
@@ -32,13 +30,13 @@ class TtlCache<TK, TV> {
 		return entry.value
 	}
 
-	set(key: TK, value: TV) {
+	set(key: TK, value: TV): void {
 		this.map.set(key, { value, expiry: Date.now() + this.ttlMs })
 		// clean up expired entries (every 100 writes) to prevent unbounded growth
 		if (this.map.size % 100 === 0) this.#cleanup()
 	}
 
-	#cleanup() {
+	#cleanup(): void {
 		const now = Date.now()
 		for (const [key, entry] of this.map) {
 			if (now > entry.expiry) this.map.delete(key)
@@ -56,7 +54,7 @@ async function getPathToServe(
 	logger?: {
 		trace: (...args: any[]) => void
 	}
-) {
+): Promise<string | undefined> {
 	const stats = await fs.stat(originalPath).catch(() => undefined)
 
 	if (logger) {
@@ -196,15 +194,15 @@ export function createProxiedProtocolHandler(
 	}
 	// net.fetch is hardcoded to the default session, a partitioned window needs its own
 	const netFetch: typeof net.fetch = session
-		? (input, init) => session.fetch(input as Parameters<Session["fetch"]>[0], init)
-		: net.fetch
+		? async (input, init) => session.fetch(input as Parameters<Session["fetch"]>[0], init)
+		: net.fetch.bind(net)
 
 	let errorPage404: string | undefined
 	// note that while it would be nice to do protocol.isProtocolRegistered
 	// to check the user correctly registered it
 	// it's deprecated for some reason and also it doesn't work (so maybe because of that)!
 	protocol.handle(protocolName, async request => {
-		errorPage404 ??= await getFromCacheOr(cache, "404.html", key => getPathToServe(path.join(basePath, errorPage), "404.html", key, logger), logger)
+		errorPage404 ??= await getFromCacheOr(cache, "404.html", async key => getPathToServe(path.join(basePath, errorPage), "404.html", key, logger), logger)
 
 		if (!errorPage404) {
 			throw new Error(`Error page ${path.join(basePath, errorPage)} does not exist. Did you override the routeRules for it?`)
@@ -299,7 +297,7 @@ export function createProxiedProtocolHandler(
 		}
 
 
-		const pathToServe = await getFromCacheOr(cache, request.url, key => getPathToServe(originalPath, pathWithIndexHtml, key, logger), logger)
+		const pathToServe = await getFromCacheOr(cache, request.url, async key => getPathToServe(originalPath, pathWithIndexHtml, key, logger), logger)
 
 		if (!pathToServe) {
 			if (logger) {

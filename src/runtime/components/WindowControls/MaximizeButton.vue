@@ -1,6 +1,5 @@
 <template>
 <WButton
-	:border="false"
 	aria-label="Toggle Maximize"
 	class="
 			p-0
@@ -9,6 +8,7 @@
 			[&:hover_.default-icon]:shadow-fg/50
 
 		"
+	:border="false"
 	@click="emit('action', 'toggleMaximize')"
 >
 	<slot>

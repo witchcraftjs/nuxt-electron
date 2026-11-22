@@ -1,4 +1,5 @@
-import { type BrowserWindow, ipcMain } from "electron"
+import { ipcMain } from "electron"
+import type { BrowserWindow } from "electron"
 
 import { getEventWindow } from "./getEventWindow.js"
 
@@ -32,7 +33,7 @@ export function promisifyReply<
 		const win = getEventWindow(e, { defaultToFocused })
 		if (!win) {
 			const err = new Error("No window to send reply to.")
-			// eslint-disable-next-line no-console
+
 			console.error(err, { key, promiseId, args })
 			throw err
 		}
@@ -45,7 +46,6 @@ export function promisifyReply<
 			res.then((innerRes: any) => {
 				win.webContents.send(key, promiseId, innerRes)
 			}).catch(err => {
-				// eslint-disable-next-line no-console
 				console.error(err, { key, promiseId, args })
 				win.webContents.send(key, promiseId, err, { isError: true })
 			})

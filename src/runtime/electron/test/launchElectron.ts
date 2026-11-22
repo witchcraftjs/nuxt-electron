@@ -1,4 +1,5 @@
-import { _electron as electron, type ElectronApplication, expect, type Page, test as base } from "@playwright/test"
+import type { ElectronApplication, Page } from "@playwright/test"
+import { test as base, _electron as electron, expect } from "@playwright/test"
 import type { Cookie } from "electron"
 import { rm } from "node:fs/promises"
 import path from "node:path"
@@ -40,7 +41,7 @@ export function launchElectron({
 	if (!useDevMode && !bundlePrefix) {
 		throw new Error("launchElectron: pass bundlePrefix, the app's bundle url prefix, or run in dev with useDevMode.")
 	}
-	const launchPrefix = useDevMode ? serverUrl : bundlePrefix as string
+	const launchPrefix = useDevMode ? serverUrl : bundlePrefix!
 	return base.extend<{
 		app: ElectronApplication
 		page: Page
@@ -134,7 +135,7 @@ export function launchElectron({
 						app.waitForEvent("window", { timeout: Math.max(deadline - Date.now(), 1) }).then(window => isAppWindow(window) ? window : undefined).catch(() => undefined)
 					])
 					// keeps only winners whose url matches
-					if (next && next.url().startsWith(prefix)) page = next
+					if (next?.url().startsWith(prefix)) page = next
 				}
 				if (!page) {
 					const seen = app.windows().map(candidate => candidate.url())

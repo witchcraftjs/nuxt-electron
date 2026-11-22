@@ -1,8 +1,6 @@
 import { ipcRenderer } from "electron"
 
-export function createBroadcastHandlers<TEvents extends Record<string, (...args: any) => any>>(
-	key: string
-): {
+export function createBroadcastHandlers<TEvents extends Record<string, (...args: any) => any>>(key: string): {
 	on: <T extends keyof TEvents>(event: T, listener: TEvents[T]) => void
 	off: <T extends keyof TEvents>(event: T, listener: TEvents[T]) => void
 } {

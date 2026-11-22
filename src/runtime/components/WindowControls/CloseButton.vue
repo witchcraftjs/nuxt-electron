@@ -1,6 +1,5 @@
 <template>
 <WButton
-	:border="false"
 	aria-label="Close"
 	class="
 			p-0
@@ -12,6 +11,7 @@
 			[&:hover_.default-icon:before]:shadow-fg/50
 
 		"
+	:border="false"
 	@click="emit('action', 'close')"
 >
 	<slot>

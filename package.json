@@ -41,9 +41,9 @@
 		}
 	},
 	"files": [
-		"src",
 		"dist",
-		"genDevDesktop.js"
+		"genDevDesktop.js",
+		"src"
 	],
 	"scripts": {
 		"prepare": "husky && pnpm build",
@@ -53,7 +53,7 @@
 		"dev": "cd playground && pnpm dev:electron",
 		"dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
 		"lint": "pnpm lint:eslint && pnpm lint:types",
-		"lint:eslint": "eslint \"{src,test,playground/app}/**/*.{ts,vue}\" \"*.{js,cjs,mjs,ts}\"",
+		"lint:eslint": "eslint \"{src,test,playground}/**/*.{ts,vue}\" \"*.{js,cjs,mjs,ts}\" --max-warnings=0",
 		"lint:types": "vue-tsc --noEmit && cd playground && vue-tsc --noEmit",
 		"test": "pnpm test:electron",
 		"test:electron": "pnpm --dir playground test:electron",

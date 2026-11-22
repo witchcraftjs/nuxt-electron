@@ -20,7 +20,6 @@ export type ElectronIpcMessages = Flatten<OrToAnd<{
 				}
 			}
 		: never
-	// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 }[keyof Register & `ElectronIpc${string}`] | {}>>
 
 // todo extract to util

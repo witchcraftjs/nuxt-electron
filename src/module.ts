@@ -16,7 +16,8 @@ import path from "node:path"
 import type { ViteConfig } from "nuxt/schema"
 import type { RollupOutput, RollupWatcher } from "rollup"
 import type { ViteDevServer } from "vite"
-import { build, type ElectronOptions, startup } from "vite-plugin-electron"
+import { build, startup } from "vite-plugin-electron"
+import type { ElectronOptions } from "vite-plugin-electron"
 import { notBundle } from "vite-plugin-electron/plugin"
 
 
@@ -28,9 +29,8 @@ startup.exit = async () => {
 			app.removeAllListeners()
 			process.kill(app.pid)
 		} catch (e) {
-			// eslint-disable-next-line no-console
 			console.error("Could not kill electron instance/s.")
-			// eslint-disable-next-line no-console
+
 			console.error(e)
 		}
 	}
@@ -317,7 +317,7 @@ export default defineNuxtModule<ModuleOptions>({
 			config.define["process.electron"] = "false"
 		})
 
-		const buildElectron = async () => {
+		const buildElectron = async (): Promise<void> => {
 			if (maybeWatchers || started) return
 
 			started = true
@@ -368,9 +368,7 @@ export default defineNuxtModule<ModuleOptions>({
 			const electronVariables = {
 				"process.electron": true,
 				"import.meta.electron": true,
-				...Object.fromEntries(
-					copyFromVite.map(v => [v, viteConfig.define![v]])
-				),
+				...Object.fromEntries(copyFromVite.map(v => [v, viteConfig.define![v]])),
 				...createConstantCaseVariables({
 					// on windows the backslashes in the paths must be double escaped
 					electronRoute: electronRoute.replaceAll("\\", "\\\\"),
@@ -409,7 +407,8 @@ export default defineNuxtModule<ModuleOptions>({
 						alias: nuxt.options.alias,
 						extensions: [".mjs", ".js", ".ts", ".jsx", ".tsx", ".json", ".vue"]
 					}
-				})
+				}
+			)
 			// set after the merge, defu would union it with a value set in electronViteOptions
 			electronViteOptions.build!.rollupOptions ??= {}
 			electronViteOptions.build!.rollupOptions.external ??= externalDeps
@@ -522,8 +521,7 @@ export default defineNuxtModule<ModuleOptions>({
 					.catch(err => {
 						logger.error(`Build failed.`, err)
 						process.exit(1)
-					})
-			)))
+					}))))
 
 			if (useWatch) {
 				for (const maybeWatcher of maybeWatchers) {
@@ -569,7 +567,7 @@ export default defineNuxtModule<ModuleOptions>({
 				prerender: true
 			}, { override: true })
 
-			extendRouteRules(electronRoute + "/**", {
+			extendRouteRules(`${electronRoute}/**`, {
 				prerender: true
 			}, { override: true })
 

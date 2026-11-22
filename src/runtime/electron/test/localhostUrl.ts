@@ -1,5 +1,3 @@
-import type { Page } from "@playwright/test"
-
 /**
  * The url the local dev server is reached on. https needs both LOCALHOST_KEY_PEM and LOCALHOST_PEM set, otherwise http.
  *

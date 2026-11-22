@@ -1,7 +1,7 @@
 import { mergeApi } from "@witchcraft/nuxt-electron/electron"
 import { assertSecureContext, createApi } from "@witchcraft/nuxt-electron/electron/preload"
 import { createElectronLoggerApi } from "@witchcraft/nuxt-logger/electron/preload"
-// eslint-disable-next-line import/no-extraneous-dependencies
+ 
 import { contextBridge, ipcRenderer } from "electron"
 
 declare module "@witchcraft/nuxt-electron/electron/types" {

@@ -1,8 +1,11 @@
-import { type ElectronIpcMessages, STATIC } from "@witchcraft/nuxt-electron/electron"
-import { NUXT_ELECTRON_ERROR } from "@witchcraft/nuxt-electron/electron/types"
+import { STATIC } from "@witchcraft/nuxt-electron/electron"
 import { createPrivilegedProtocolScheme, createProxiedProtocolHandler, getPaths, handleApi, registerDevtoolsShortcuts, useDevDataDir } from "@witchcraft/nuxt-electron/electron/main"
-// eslint-disable-next-line import/no-extraneous-dependencies
+import { NUXT_ELECTRON_ERROR } from "@witchcraft/nuxt-electron/electron/types"
+
+/** Optional @witchcraft/nuxt-logger usage */
+import { useElectronLogger } from "@witchcraft/nuxt-logger/electron/main"
 import { app, BrowserWindow, ipcMain, Menu, protocol, session } from "electron"
+import path from "node:path"
 
 app.enableSandbox()
 
@@ -21,11 +24,6 @@ if (!import.meta.dev) {
 	// allow top menu to allow Ctrl+R reloading
 	Menu.setApplicationMenu(null)
 }
-
-/** Optional @witchcraft/nuxt-logger usage */
-import { useElectronLogger } from "@witchcraft/nuxt-logger/electron/main"
-import path from "node:path"
-
 
 const userDataDir = useDevDataDir() ?? app.getPath("userData")
 

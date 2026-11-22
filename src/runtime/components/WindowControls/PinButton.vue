@@ -30,7 +30,7 @@
 			)
 			"
 		>
-			<iOcticonPin16/>
+			<iOcticonPin16 />
 		</WIcon>
 	</slot>
 </WButton>

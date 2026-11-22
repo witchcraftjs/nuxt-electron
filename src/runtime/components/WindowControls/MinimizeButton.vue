@@ -1,6 +1,5 @@
 <template>
 <WButton
-	:border="false"
 	aria-label="Minimize"
 	class="
 			p-0
@@ -8,6 +7,7 @@
 			[&:hover_.default-icon:after]:shadow-xs
 			[&:hover_.default-icon:after]:shadow-fg/50
 		"
+	:border="false"
 	@click="emit('action', 'minimize')"
 >
 	<slot>
