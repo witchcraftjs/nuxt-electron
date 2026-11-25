@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+set -eu
+
+old="$1"
+flag="$3"
+zero="0000000000000000000000000000000000000000"
+
+if [ "$old" != "$zero" ] || [ "$flag" != "1" ]; then
+	exit 0
+fi
+
+git_dir=$(git rev-parse --path-format=absolute --git-dir)
+common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
+
+if [ "$git_dir" = "$common_dir" ]; then
+	exit 0
+fi
+
+script="$(git rev-parse --show-toplevel)/scripts/worktree-setup.sh"
+[ -x "$script" ] || exit 0
+exec "$script"
