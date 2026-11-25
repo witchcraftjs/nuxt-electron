@@ -1,6 +1,6 @@
 # This template needs a few adaptations to work in a real project as currently it's setup to work with the playground.
 # Search for CHANGE to find the changes you'd need to make.
-# To debug run debugNixBuild (see the root flake script).
+# To debug run debugNixBuild (see the root devenv script).
 # Then run genericBuild
 # or the individual steps:
 # unpackPhase
@@ -35,15 +35,16 @@ pkgs.stdenv.mkDerivation {
   inherit pname version src;
 
   nativeBuildInputs = [
-    pnpm_package.configHook
+    pkgs.pnpmConfigHook
+    pnpm_package
     node_package
     pkgs.makeWrapper
   ];
 
-  pnpmDeps = pkgs.pnpm.fetchDeps {
+  pnpmDeps = pkgs.fetchPnpmDeps {
     inherit pname version src;
-    hash = "sha256-xPP0JRyRlAnnhvW+HanJNvw+8yAyK4tQTKrxk+FlC/o="; # CHANGE -
-    fetcherVersion = 1;
+    hash = "sha256-dnK5wUYBNcOA5zt5DT5kWctmtrJIPCHdB6XJKU0LHVY="; # CHANGE -
+    fetcherVersion = 5;
   };
 
   env = {

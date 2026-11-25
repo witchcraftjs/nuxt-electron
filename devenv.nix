@@ -10,7 +10,9 @@
     })
   ];
 
+  # keep pnpm `packageManager` field in sync with the provided devenv pnpm version (you can get it by running devenv shell -- pnpm --version)
   custom.js.nodejs.package = pkgs.nodejs_24;
+  env.PNPM_CONFIG_PM_ON_FAIL = "ignore";
   custom.js.pnpm.package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.pnpm;
   custom.js.setupPlaywright = true;
   custom.js.playwrightDriverPackage = pkgs.playwright-driver;
@@ -26,6 +28,14 @@
   };
 
   scripts = {
+    debugNixBuild = {
+      exec = ''
+        nix develop .#packages.${pkgs.system}.default --ignore-environment
+      '';
+      description = ''
+        Debug the nix build. Once in the shell run: genericBuild or run each phase individually: [unpackPhase configurePhase eval "\$buildPhase" installPhase]
+      '';
+    };
     getPortNuxt = {
       exec = ''
         exec_output=$(devenv processes list "$@" 2>/dev/null | grep nuxt | tail -c 5)

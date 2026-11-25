@@ -44,9 +44,8 @@ catalog:
 patchedDependencies:
   '@nuxt/module-builder': patches/@nuxt__module-builder.patch
 
-settings:
-  catalogMode: strict
-  cleanupUnusedCatalogs: false
+catalogMode: strict
+cleanupUnusedCatalogs: false
 
 allowBuilds:
   '@alanscodelog/eslint-config': false
@@ -63,7 +62,6 @@ overrides:
 
 shamefullyHoist: true
 strictPeerDependencies: false
-minimumReleaseAge: 20160
 blockExoticSubdeps: true
 minimumReleaseAgeExclude:
   - "@alanscodelog/*"
