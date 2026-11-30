@@ -19,6 +19,7 @@
 		"build:electron": "PRODUCTION_BUILD=true BUILD_ELECTRON=true pnpm build",
 		"build:electron:pack": "APP_VERSION=0.0.0 electron-builder --publish=never --config electron-builder-config.js",
 		"build:electron:no-pack": "APP_VERSION=0.0.0 SKIP_ELECTRON_PACK=true BUILD_ELECTRON=true nuxi build",
+		"build:electron:bundles": "APP_VERSION=0.0.0 nuxt-electron-build-bundles",
 		"======= tests": "=======",
 		"test": "pnpm test:electron",
 		"test:server": "TEST=true pnpm dev",

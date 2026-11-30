@@ -426,6 +426,24 @@ Note that nuxt builds the server anyways, it's just not packed into the final ap
 
 Your packer should then create the final executables (into `.dist/electron/release`).
 
+##### Bundles Only
+
+When only the electron main or preload changed, rebuild just those bundles and reuse `.dist/electron/.output` from the last full electron build:
+
+```json
+{
+	"scripts": {
+		"build:electron:bundles": "nuxt-electron-build-bundles"
+	}
+}
+```
+
+```bash
+pnpm build:electron:bundles
+```
+
+Run the script from the app root. It resolves the app's public runtime config, including `NUXT_*` overrides, and bakes the same values as a full electron build. Use `pnpm build:electron:no-pack` when renderer or server code changed. Pass `--cwd ../my-app` if the script is run from somewhere else.
+
 ### Debugging Tips
 
 -  To inspect the asar, run `npx @electron/asar list .dist/electron/release/linux-unpacked/resources/app.asar`.

@@ -7,6 +7,9 @@
 	"type": "module",
 	"sideEffects": false,
 	"packageManager": "pnpm@12.9.0",
+	"bin": {
+		"nuxt-electron-build-bundles": "./bin/nuxt-electron-build-bundles.mjs"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/types.d.mts",
@@ -41,6 +44,7 @@
 		}
 	},
 	"files": [
+		"bin",
 		"dist",
 		"genDevDesktop.js",
 		"src"
@@ -50,6 +54,7 @@
 		"build": "nuxt-module-build prepare && nuxt-module-build build && pnpm build:playground",
 		"build:playground": "cd playground && pnpm nuxt prepare && pnpm build:electron",
 		"build:only": "nuxt-module-build build",
+		"build:electron:bundles": "nuxt-electron-build-bundles",
 		"dev": "cd playground && pnpm dev:electron",
 		"dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
 		"lint": "pnpm lint:eslint && pnpm lint:types",
